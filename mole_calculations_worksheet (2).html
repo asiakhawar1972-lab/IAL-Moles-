@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mole Calculations Worksheet – IAL Chemistry WCH11</title>
+<style>
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:15px/1.5 "Trebuchet MS",Verdana,sans-serif;background:#fff8e7;color:#222;max-width:820px;margin:auto;padding:16px}
+h1{font-size:2em;margin:.2em 0;color:#b8321f}h2{background:var(--c,#264653);color:#fff;border-radius:18px;padding:10px 18px}
+.box{border:3px solid var(--c,#264653);border-radius:14px;padding:8px 14px;margin:10px 0;background:#fff;break-inside:avoid}
+.tris{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tris .box{text-align:center;margin:0}
+.tag{font-size:12px;background:var(--c);color:#fff;border-radius:9px;padding:1px 8px;margin-right:4px}
+.sol{background:#eef9f1;border-radius:10px;padding:6px 12px}.sol svg{float:right}
+.lines{height:90px;background:repeating-linear-gradient(transparent 0 29px,#bbb 29px 30px)}
+.hide .sol{display:none}.hide .lines{display:block}.lines{display:none}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}td,th{border:1px solid #888;padding:3px 6px;text-align:left}
+button{font:bold 15px inherit;padding:9px 16px;border:0;border-radius:20px;background:#264653;color:#fff;margin-right:8px;cursor:pointer}
+.flow{display:grid;grid-template-columns:1fr 40px 1fr;gap:6px;align-items:center;text-align:center}.flow div{border-radius:10px;padding:6px;color:#fff}
+@page{size:A4;margin:12mm}@media print{body{background:#fff8e7;padding:0;font-size:12.5px}nav{display:none}.page{break-before:page}h2{break-after:avoid}}
+</style></head><body>
+<nav><button onclick="print()">Print / Save as PDF</button><button onclick="document.body.classList.toggle('hide')">Show / Hide solutions</button></nav>
+<div style="text-align:center;font-weight:bold;font-size:1.25em;background:#264653;color:#fff;border-radius:14px;padding:8px">Designed by Teacher Aasia Khawar</div>
+<div class="box" style="--c:#d9533f;text-align:center;font-style:italic">🌟 “Add value to life: find your gifts, explore them with courage, and contribute the very best of your potential.” 🌟</div>
+<h1>⚗️ The Mole Calculations Worksheet</h1>
+<p>Pearson Edexcel IAL Chemistry, Unit 1 (WCH11)<br>Name: ______________ Class: ______ Date: ______</p>
+<div class="box">🐹 <b>Molly the Mole says:</b> “Every route goes through me. Find moles first, then go where the question asks.”</div>
+<p>🥚 A dozen is 12 eggs. A mole is 6.02 × 10²³ particles.</p>
+<h2>Formula map</h2><div class="tris" id="tris"></div>
+<div class="box" style="text-align:center"><b>mass ⇄ MOLES ⇄ particles</b><br><b>gas volume ⇄ MOLES ⇄ concentration × volume</b><br>Concentration in g dm⁻³ = c (mol dm⁻³) × Mr</div>
+<div class="box"><b>Unit conversions</b><br>cm³ → dm³: ÷ 1000 | kg → g: × 1000 | g → kg: ÷ 1000<br>Standard form: 0.00250 = 2.50 × 10⁻³<br>Data: Avogadro constant = 6.02 × 10²³ mol⁻¹; molar gas volume = 24.0 dm³ mol⁻¹ at RTP</div>
+<div class="box"><b>Triangle finder</b><div class="flow" id="flow"></div>Then use the balanced equation ratio, and use a second triangle to reach what you want.</div>
+<div class="page"><h2>Question index</h2><table id="index"><tr><th>Question</th><th>Triangle</th><th>Difficulty</th><th>Marks</th><th>Command</th></tr></table></div>
+<main id="qs"></main>
+<div class="page"><h2>Self-assessment tracker</h2><table id="track"><tr><th>Section</th><th>Done ✓</th><th>My score</th><th>Out of</th></tr></table>
+<div class="box">Target for next time: <br><br></div></div>
+<p style="text-align:center">© Aasia Khawar</p>
+<script>
+const T={A:['Mole triangle','#d9533f','m','n','Mr','n = m ÷ Mr','Mass links to moles through the mass of one mole.'],
+B:['Particle triangle','#7b3fb5','N','n','6.02 × 10²³','N = n × 6.02 × 10²³','Each mole holds the same number of particles; a formula tells you how many atoms or ions are in each one.'],
+C:['Gas volume triangle','#00796b','V','n','24','V = n × 24.0 (dm³)','At the same temperature and pressure, equal moles of gases occupy equal volumes.'],
+D:['Concentration triangle','#a86500','n','c','V','n = c × V (dm³)','Concentration is moles of solute in each dm³ of solution.'],
+E:['Mixed Exam Zone','#264653','','','','Convert to moles → apply ratio → convert back','The equation compares moles, never masses.']};
+const tri=(k,s)=>{const[,c,a,b,d]=T[k];if(!a)return'';return`<svg width="${s}" height="${s*.85}" viewBox="0 0 200 170"><path d="M100 5 195 165H5Z" fill="${c}"/><path d="M52 85H148M100 85V165" stroke="#fff" stroke-width="4"/><g fill="#fff" font-size="30" font-weight="bold" text-anchor="middle"><text x="100" y="65">${a}</text><text x="58" y="138">${b}</text><text x="${d.length>3?141:142}" y="${d.length>3?134:138}" font-size="${d.length>3?15:30}">${d}</text></g></svg>`};
+for(const k of'ABCD')tris.innerHTML+=`<div class="box" style="--c:${T[k][1]}"><b>${T[k][0]}</b><br>${tri(k,170)}<br><b>${T[k][5]}</b><br><small>Cover the one you want.</small></div>`;
+[['mass','A'],['number of particles','B'],['gas volume at RTP','C'],['concentration and solution volume','D']].forEach(([g,k])=>flow.innerHTML+=`<div style="background:${T[k][1]}">Given or want ${g}?</div><b>➜</b><div style="background:${T[k][1]}">${T[k][0]}</div>`);
+// section~stars~marks~question~working~mark scheme~common mistake
+const Q=`A~1~1~Calculate the amount, in moles, of NaOH in 8.00 g. (Mr = 40.0)~n = m ÷ Mr|= 8.00 g ÷ 40.0 g mol⁻¹|= 0.200 mol~A1 0.200 mol~Multiplying mass by Mr.
+A~1~2~Show that the mass of 0.150 mol of CaCO₃ is about 15 g.~Mr = 40.1 + 12.0 + 3 × 16.0 = 100.1|m = n × Mr = 0.150 × 100.1|= 15.0 g (3 s.f.)~M1 Mr; A1 15.0 g~In a “show that”, write one more figure than the value given.
+A~2~2~Determine the molar mass of a compound if 0.0500 mol has a mass of 4.90 g.~M = m ÷ n|= 4.90 ÷ 0.0500|= 98.0 g mol⁻¹~M1 rearrangement; A1 98.0~Dividing moles by mass.
+A~2~2~Calculate the mass of 2.50 × 10⁻³ mol of CuSO₄·5H₂O.~Mr = 159.6 + 5 × 18.0 = 249.6|m = 2.50 × 10⁻³ × 249.6|= 0.624 g~M1 Mr = 249.6; A1 0.624 g~Leaving out the water of crystallisation.
+A~3~3~Calculate the amount, in moles, of iron atoms in 1.20 kg of Fe₂O₃.~m = 1200 g; Mr = 159.6|n(Fe₂O₃) = 1200 ÷ 159.6 = 7.519 mol|n(Fe) = 2 × 7.519 = 15.0 mol~M1 moles of oxide; M2 × 2; A1 15.0 mol~Using 1.20 as the mass in grams.
+A~3~3~Deduce x in Na₂CO₃·xH₂O, given that 0.0200 mol has a mass of 5.72 g.~Mr = 5.72 ÷ 0.0200 = 286.0|water = 286.0 − 106.0 = 180.0|x = 180.0 ÷ 18.0 = 10~M1 Mr; M2 mass of water per mole; A1 x = 10~Dividing by 16 instead of 18.
+B~1~1~Calculate the number of molecules in 0.500 mol of CO₂.~N = n × 6.02 × 10²³|= 0.500 × 6.02 × 10²³|= 3.01 × 10²³~A1 3.01 × 10²³~Counting atoms when molecules are asked for.
+B~1~1~Calculate the amount, in moles, of helium containing 1.505 × 10²⁴ atoms.~n = N ÷ 6.02 × 10²³|= 1.505 × 10²⁴ ÷ 6.02 × 10²³|= 2.50 mol~A1 2.50 mol~Losing a power of ten on the calculator.
+B~2~2~Calculate the number of oxide ions in 0.200 mol of Al₂O₃.~n(O²⁻) = 3 × 0.200 = 0.600 mol|N = 0.600 × 6.02 × 10²³|= 3.61 × 10²³~M1 0.600 mol; A1 3.61 × 10²³~Forgetting the 3 in the formula.
+B~2~3~Determine the number of hydrogen atoms in 4.40 g of propane, C₃H₈.~n(C₃H₈) = 4.40 ÷ 44.0 = 0.100 mol|n(H) = 8 × 0.100 = 0.800 mol|N = 0.800 × 6.02 × 10²³ = 4.82 × 10²³~M1 moles; M2 × 8; A1 4.82 × 10²³~Stopping at the number of molecules.
+B~3~3~Calculate the total number of ions in 5.55 g of CaCl₂.~n = 5.55 ÷ 111.1 = 0.04995 mol|ions = 3 × 0.04995 = 0.1499 mol|N = 0.1499 × 6.02 × 10²³ = 9.02 × 10²²~M1 moles; M2 × 3; A1 9.02 × 10²²~Counting Cl₂ as one ion.
+B~3~3~Determine the molar mass of a gas if 3.01 × 10²² of its molecules have a mass of 3.20 g.~n = 3.01 × 10²² ÷ 6.02 × 10²³|= 0.0500 mol|M = 3.20 ÷ 0.0500 = 64.0 g mol⁻¹~M1 N ÷ 6.02 × 10²³; M2 M = m ÷ n; A1 64.0~Dividing mass by number of molecules.
+C~1~1~Calculate the volume, in dm³, of 0.250 mol of N₂ at RTP.~V = n × 24.0|= 0.250 × 24.0|= 6.00 dm³~A1 6.00 dm³~Using Mr when only moles are needed.
+C~1~1~Calculate the amount, in moles, of CO₂ in 480 cm³ at RTP.~V = 0.480 dm³|n = 0.480 ÷ 24.0|= 0.0200 mol~A1 0.0200 mol~Dividing 480 by 24.0.
+C~2~2~Calculate the volume, in dm³, of 2.20 g of CO₂ at RTP.~n = 2.20 ÷ 44.0 = 0.0500 mol|V = 0.0500 × 24.0|= 1.20 dm³~M1 moles; A1 1.20 dm³~Multiplying the mass by 24.0.
+C~2~2~Calculate the mass of 360 cm³ of O₂ at RTP.~n = 360 ÷ 24 000 = 0.0150 mol|m = 0.0150 × 32.0|= 0.480 g~M1 moles; A1 0.480 g~Using 16.0 for O₂.
+C~3~3~Calculate the volume, in cm³ at RTP, of CO₂ formed when 2.50 g of CaCO₃ fully decomposes: CaCO₃ → CaO + CO₂~n(CaCO₃) = 2.50 ÷ 100.1 = 0.02498 mol|ratio 1:1, so n(CO₂) = 0.02498 mol|V = 0.02498 × 24 000 = 599 cm³~M1 moles; M2 ratio; A1 599 cm³~Rounding moles to 0.025 too early.
+C~3~3~50 cm³ of propane is burned in 400 cm³ of oxygen: C₃H₈(g) + 5O₂(g) → 3CO₂(g) + 4H₂O(l). Determine the total gas volume after cooling to RTP.~O₂ used = 5 × 50 = 250 cm³; left = 150 cm³|CO₂ formed = 3 × 50 = 150 cm³|total = 150 + 150 = 300 cm³~M1 excess O₂; M2 CO₂; A1 300 cm³~Forgetting the unreacted oxygen, or counting liquid water.
+D~1~1~Calculate the amount, in moles, of HCl in 25.0 cm³ of 0.100 mol dm⁻³ acid.~n = c × V|= 0.100 × 0.0250|= 2.50 × 10⁻³ mol~A1 2.50 × 10⁻³~Not dividing cm³ by 1000.
+D~1~1~Calculate the concentration when 0.200 mol of solute is made up to 500 cm³.~c = n ÷ V|= 0.200 ÷ 0.500|= 0.400 mol dm⁻³~A1 0.400~Multiplying instead of dividing.
+D~2~2~Calculate the concentration, in g dm⁻³, of 0.150 mol dm⁻³ NaOH.~Mr = 40.0|g dm⁻³ = c × Mr = 0.150 × 40.0|= 6.00 g dm⁻³~M1 × Mr; A1 6.00~Dividing by Mr.
+D~2~3~Calculate the mass of anhydrous Na₂CO₃ needed to make 250 cm³ of 0.0800 mol dm⁻³ solution.~n = 0.0800 × 0.250 = 0.0200 mol|Mr = 106.0|m = 0.0200 × 106.0 = 2.12 g~M1 moles; M2 Mr; A1 2.12 g~Using 250 as the volume in dm³.
+D~2~2~25.0 cm³ of 2.00 mol dm⁻³ HCl is diluted to 250 cm³. Calculate the new concentration.~n = 2.00 × 0.0250 = 0.0500 mol|c = 0.0500 ÷ 0.250|= 0.200 mol dm⁻³~M1 moles; A1 0.200~Using the added water (225 cm³) as the final volume.
+D~3~3~100 cm³ of 0.200 mol dm⁻³ NaCl is mixed with 300 cm³ of 0.400 mol dm⁻³ NaCl. Calculate the final concentration.~n = 0.0200 + 0.120 = 0.140 mol|V = 0.400 dm³|c = 0.140 ÷ 0.400 = 0.350 mol dm⁻³~M1 total moles; M2 total volume; A1 0.350~Averaging the two concentrations.
+D~3~3~50.0 cm³ of 0.100 mol dm⁻³ MgCl₂ is mixed with 50.0 cm³ of 0.300 mol dm⁻³ NaCl. Determine the chloride ion concentration.~n(Cl⁻) from MgCl₂ = 2 × 0.00500 = 0.0100|from NaCl = 0.0150; total = 0.0250 mol|c = 0.0250 ÷ 0.100 = 0.250 mol dm⁻³~M1 × 2; M2 total; A1 0.250~Missing the 2 Cl⁻ in MgCl₂.
+D~3~5~🧪 Titration: 25.0 cm³ of NaOH is titrated with 0.100 mol dm⁻³ H₂SO₄. Titres / cm³: trial 24.10; 1: 23.45; 2: 23.80; 3: 23.35. Calculate the NaOH concentration.~mean of concordant titres 1 and 3 = 23.40 cm³|n(H₂SO₄) = 0.100 × 0.02340 = 2.340 × 10⁻³|H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O|n(NaOH) = 4.680 × 10⁻³|c = 4.680 × 10⁻³ ÷ 0.0250 = 0.187 mol dm⁻³~M1 mean 23.40; M2 acid moles; M3 ratio; M4 ÷ volume; A1 0.187~Including the trial or non-concordant titre.
+E~2~3~Calculate the mass of MgO formed from 4.86 g of Mg: 2Mg + O₂ → 2MgO~n(Mg) = 4.86 ÷ 24.3 = 0.200 mol|n(MgO) = 0.200 mol (2:2)|m = 0.200 × 40.3 = 8.06 g~M1 moles; M2 ratio; A1 8.06 g~Applying the ratio to masses.
+E~3~4~5.40 g of Al reacts with 14.2 g of Cl₂: 2Al + 3Cl₂ → 2AlCl₃. Determine the mass of AlCl₃ formed.~n(Al) = 0.200; n(Cl₂) = 14.2 ÷ 71.0 = 0.200|0.200 Al needs 0.300 Cl₂, so Cl₂ is limiting|n(AlCl₃) = 0.200 × 2/3 = 0.1333|m = 0.1333 × 133.5 = 17.8 g~M1 both moles; M2 limiting reagent; M3 ratio; A1 17.8 g~Assuming equal moles means neither is limiting.
+E~2~4~9.20 g of ethanol gives 8.40 g of ethanoic acid: C₂H₅OH + 2[O] → CH₃COOH + H₂O. Calculate the percentage yield.~n(ethanol) = 9.20 ÷ 46.0 = 0.200 mol|theoretical mass = 0.200 × 60.0 = 12.0 g|yield = 8.40 ÷ 12.0 × 100 = 70.0%~M1 moles; M2 ratio 1:1; M3 theoretical mass; A1 70.0%~8.40 ÷ 9.20 × 100.
+E~2~3~Calculate the atom economy for making iron: Fe₂O₃ + 3CO → 2Fe + 3CO₂~desired mass = 2 × 55.8 = 111.6|total = 159.6 + 3 × 28.0 = 243.6|atom economy = 111.6 ÷ 243.6 × 100 = 45.8%~M1 desired; M2 total; A1 45.8%~Ignoring the balancing numbers.
+E~3~4~A compound contains 40.0% C, 6.70% H and 53.3% O by mass; Mr = 180. Deduce its empirical and molecular formulae.~moles: C 3.33; H 6.70; O 3.33|ratio 1 : 2 : 1 → CH₂O (mass 30.0)|180 ÷ 30.0 = 6 → C₆H₁₂O₆~M1 ÷ Ar; M2 ratio; A1 CH₂O; A1 C₆H₁₂O₆~Dividing by molecular masses such as O₂ = 32.
+E~3~4~25.0 cm³ of Na₂CO₃ solution needs 22.40 cm³ of 0.200 mol dm⁻³ HCl. Determine the CO₂ volume, in cm³ at RTP. Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂~n(HCl) = 0.200 × 0.02240 = 4.48 × 10⁻³|n(CO₂) = 2.24 × 10⁻³ (2:1)|V = 2.24 × 10⁻³ × 24 000 = 53.8 cm³~M1 HCl moles; M2 ratio; M3 × 24 000; A1 53.8 cm³~Using the 25.0 cm³ to find HCl moles.
+E~3~4~4.99 g of CuSO₄·xH₂O is heated to constant mass, leaving 3.19 g. Determine x.~water = 1.80 g → 0.100 mol|n(CuSO₄) = 3.19 ÷ 159.6 = 0.0200 mol|x = 0.100 ÷ 0.0200 = 5~M1 water mass; M2 water moles; M3 salt moles; A1 x = 5~Using 4.99 g as the anhydrous mass.
+E~3~5~1.25 g of impure CaCO₃ reacts with excess HCl, giving 264 cm³ of CO₂ at RTP. Calculate the percentage purity. CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂~n(CO₂) = 264 ÷ 24 000 = 0.0110 mol|n(CaCO₃) = 0.0110 mol (1:1)|mass = 0.0110 × 100.1 = 1.101 g|purity = 1.101 ÷ 1.25 × 100 = 88.1%~M1 gas moles; M2 ratio; M3 mass; M4 ÷ sample; A1 88.1%~Assuming the whole sample is CaCO₃.`.split('\n').map(l=>l.split('~'));
+const num={},tot={};let h='',last='';
+for(const[k,s,m,q,w,ms,x]of Q){const id=k+(num[k]=(num[k]||0)+1),c=T[k][1],star='★'.repeat(s),cmd=(q.match(/Calculate|Determine|Deduce|Show that/)||['Calculate'])[0];tot[k]=(tot[k]||0)+ +m;
+if(k!==last){h+=`${last?'</section>':''}<section class="page" style="--c:${c}"><h2>Section ${k}: ${T[k][0]}</h2><div class="box"><b>Formula:</b> ${T[k][5]}<br><b>Why this works:</b> ${T[k][6]}</div>`;last=k}
+index.insertAdjacentHTML('beforeend',`<tr><td>${id}</td><td>${T[k][0]}</td><td>${star}</td><td>${m}</td><td>${cmd}</td></tr>`);
+h+=`<div class="box"><span class="tag">${id}</span><span class="tag">${T[k][0]}</span><span class="tag">${star}</span><span class="tag">${cmd}</span><p>${q} <b>[${m}]</b><br><small>Give numerical answers to an appropriate number of significant figures, with units.</small></p><div class="lines"></div><div class="sol">${tri(k,80)}<b>Solution ${id}</b><br>${w.split('|').join('<br>')}<br><b>Marks:</b> ${ms}<br>⚠️ <b>Common mistake:</b> ${x}</div></div>`}
+qs.innerHTML=h+'</section>';
+let all=0;for(const k in tot){all+=tot[k];track.insertAdjacentHTML('beforeend',`<tr><td>${k}: ${T[k][0]}</td><td></td><td></td><td>${tot[k]}</td></tr>`)}
+track.insertAdjacentHTML('beforeend',`<tr><th>Total</th><td></td><td></td><th>${all}</th></tr>`);
+</script></body></html>
